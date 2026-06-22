@@ -1,13 +1,93 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #f0f4ff;
+  --color-primary-100: #e0e9ff;
+  --color-primary-500: #667eea;
+  --color-primary-600: #5568d3;
+  --color-primary-700: #4c63c4;
+  --color-primary-900: #2d3561;
+
+  --color-secondary-50: #faf5ff;
+  --color-secondary-100: #f3e8ff;
+  --color-secondary-500: #764ba2;
+  --color-secondary-600: #6a3f8f;
+  --color-secondary-700: #5f3880;
+  --color-secondary-900: #3d2560;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.15);
+  --shadow-hard: 0 20px 40px rgba(0, 0, 0, 0.3);
+
+  --animate-slide-down: slideDown 0.5s ease-out;
+  --animate-slide-up: slideUp 0.5s ease-out;
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-pulse-slow: pulse 2s infinite;
+
+  @keyframes slideDown {
+    0% { opacity: 0; transform: translateY(-30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  --spacing-128: 32rem;
+  --spacing-144: 36rem;
+
+  --radius-2xl: 1rem;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* {
+  @apply box-border;
+}
+
+body {
+  @apply m-0 bg-gradient-to-br from-primary-500 to-secondary-500 min-h-screen p-5;
+}
+
+#root {
+  @apply max-w-6xl mx-auto;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom component styles */
+.btn-primary {
+  @apply px-4 py-2 bg-gradient-to-r from-primary-500 to-secondary-500 text-white rounded-lg font-semibold transition-all duration-300 hover:shadow-medium active:scale-95;
+}
+
+.btn-secondary {
+  @apply px-4 py-2 bg-gray-100 text-gray-700 rounded-lg font-semibold transition-all duration-300 hover:bg-primary-50 hover:text-primary-700 active:scale-95;
+}
+
+.card {
+  @apply bg-white rounded-2xl p-6 shadow-soft hover:shadow-medium transition-all duration-300;
+}
+
+.badge,
+.badge-primary,
+.badge-secondary {
+  @apply inline-block px-3 py-1 rounded-full text-sm font-semibold;
+}
+
+.badge-primary {
+  @apply bg-primary-100 text-primary-700;
+}
+
+.badge-secondary {
+  @apply bg-secondary-100 text-secondary-700;
+}
+
+.input-base {
+  @apply w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-primary-500 transition-colors duration-200;
 }

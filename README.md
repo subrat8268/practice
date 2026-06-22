@@ -1,70 +1,151 @@
-# Getting Started with Create React App
+**1. Search Bar **
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+import React, { useState } from"react";
 
-## Available Scripts
+constdevelopers= [
 
-In the project directory, you can run:
+{
 
-### `npm start`
+    id: 1,
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+    name: "Subrat",
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+    role: "Frontend Developer",
 
-### `npm test`
+    available: true,
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+},
 
-### `npm run build`
+{
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+    id: 2,
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+    name: "Rahul",
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+    role: "Backend Developer",
 
-### `npm run eject`
+    available: false,
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+},
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+{
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+    id: 3,
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+    name: "Priya",
 
-## Learn More
+    role: "UI Designer",
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+    available: true,
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+},
 
-### Code Splitting
+{
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+    id: 4,
 
-### Analyzing the Bundle Size
+    name: "Amit",
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+    role: "React Developer",
 
-### Making a Progressive Web App
+    available: false,
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+},
 
-### Advanced Configuration
+];
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+constApp= () => {
 
-### Deployment
+const [search, setSearch] =useState("");
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+const [showAvail, setShowAvail] =useState(false);
 
-### `npm run build` fails to minify
+constfilteredDevelopers=developers.filter((developer) => {
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+    constmatchesSearch=developer.name
+
+    .toLowerCase()
+
+    .includes(search.toLowerCase());
+
+    constmatchesAvailability=!showAvail||developer.available;
+
+    returnmatchesSearch&&matchesAvailability;
+
+});
+
+return (
+
+    `<div>`
+
+    <input
+
+    type="search"
+
+    value={search}
+
+    onChange={(e) =>setSearch(e.target.value)}
+
+    placeholder="Enter to search"
+
+    />
+
+    `<div>`
+
+    `<label>`
+
+    <input
+
+    type="checkbox"
+
+    checked={showAvail}
+
+    onChange={(e) =>setShowAvail(e.target.checked)}
+
+    />
+
+    Show only available developers
+
+    `</label>`
+
+    `</div>`
+
+    {filteredDevelopers.map((dev) => (
+
+    <div
+
+    key={dev.id}
+
+    style={{
+
+    border: "1px solid #ccc",
+
+    padding: "10px",
+
+    margin: "10px 0",
+
+    }}
+
+    >
+
+    `<h3>`{dev.name}`</h3>`
+
+    `<p>`{dev.role}`</p>`
+
+    <pstyle={{ color: dev.available?"green":"red" }}>
+
+    Status: {dev.available?"✓ Available":"✗ Not Available"}
+
+    `</p>`
+
+    `</div>`
+
+    ))}
+
+    `</div>`
+
+);
+
+};
+
+export default App;
